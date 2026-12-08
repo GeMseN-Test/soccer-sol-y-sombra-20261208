@@ -25,5 +25,5 @@ const dossier = buildDossier(root, {
   screenshots: { max: 4, max_bytes: 262144 },
 });
 writeFileSync(join(output, "dossier.json"), dossier);
-makeReadable(output);
+for (const entry of readdirSync(output).sort()) makeReadable(join(output, entry));
 console.log("SOL Y SOMBRA 11v11 dossier bytes: " + dossier.length);
